@@ -1,21 +1,23 @@
 # Titanic: Machine Learning from Disaster
 
-A beginner data science project that predicts which passengers survived the sinking of the Titanic. I built it for the Kaggle Titanic competition to practise the full workflow, from exploring the data to submitting predictions.
+My first Kaggle competition project. The goal is to predict which passengers survived the sinking of the Titanic, using details such as sex, age, passenger class and fare.
 
 Competition: https://www.kaggle.com/competitions/titanic
 
+## Result
+
+Kaggle public score: 0.73923
+
 ## Approach
 
-1. **Exploratory data analysis:** I checked for missing values and looked at how survival differed by sex, passenger class, age and fare.
-2. **Feature engineering:** I used regular expressions to extract passenger titles (such as Mr, Mrs and Miss) from the name column. 
-3. **Modelling:** I started with a decision tree, then improved the results with a random forest. 
-
-## Results
-
-- Kaggle public score:  0.73923
+1. Extracted each passenger's title (Mr, Miss, Mrs, Master) from the Name column and grouped the uncommon titles into one "Rare" category.
+2. Filled in missing values: Age with the median age, Embarked with S (the most common port), and the one missing Fare in the test set with the median fare.
+3. Converted the text columns (Sex, Embarked and Title) into numbers so the model can use them.
+4. Dropped the columns I did not use: Name, Ticket, PassengerId and Cabin.
+5. Trained a Random Forest classifier with 100 trees using scikit-learn, then used it to predict survival for the test set and create the submission file.
 
 ## How to run
 
-The data is not included because of Kaggle's competition rules. Download train.csv and test.csv from the competition page, put them in the same folder as the notebook, and open it in Jupyter or upload it to Kaggle.
+The data is not included because of Kaggle's competition rules. Download train.csv and test.csv from the competition page. The notebook reads the files from /kaggle/input/competitions/titanic/, so if you run it outside Kaggle, change those paths to wherever you saved the files.
 
-Libraries used: pandas, numpy, scikit-learn.
+Libraries used: pandas and scikit-learn.
